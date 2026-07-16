@@ -24,8 +24,13 @@ This repository contains an ExpressJS-based synthetic monitoring server that aut
    - Follow Cypress integration test guidelines as per Cypress docs.
 
 4. **API Endpoints**
-   - `GET http://localhost:8080` – returns the latest test results.
-   - `POST /create` – accepts raw JavaScript test code in the request body and creates a new test file.
+   - `GET /` – Returns current test summary (latest results)
+   - `POST /create` – Creates new test file via `src/controllers/testController.js`:
+    1. Generates unique filename using timestamp
+    2. Writes received JavaScript test code to `cypress/e2e/`
+    3. Returns confirmation message with test name
+
+Test files are structured using MongoDB schema from `src/models/reportModel.js` and processed by `utils/testResultFormatter.js`.
 
 ## Key Components
 

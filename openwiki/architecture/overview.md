@@ -14,10 +14,11 @@ Cron Scheduler ────┐
 
 ## Key Components
 
-- **ExpressJS Server** (`index.js`): Handles HTTP requests, serves results, and wires up middleware (`helmet`, `cors`, `express.json/text/raw`).
-- **MongoDB** (`mongoose`): Stores test reports via the `Report` model (`src/models/reportModel.js`).
+- **ExpressJS Server** (`index.js`): Handles API routes and scheduling
+- **Test Controller** (`src/controllers/testController.js`): Manages test file creation via `/create` endpoint
 - **Cypress**: Runs the e2e test suites scheduled by `node-cron`.
-- **Result Formatter** (`utils/testResultFormatter.js`): Transforms raw Cypress output into a normalized structure for storage and API response.
+- **MongoDB Model** (`src/models/reportModel.js`): Stores test reports with detailed schema
+- **Result Formatter** (`utils/testResultFormatter.js`): Converts raw Cypress output to structured reports
 - **Cron Scheduler**: Executes `runTestSuites()` at the interval defined in `CRON_SCHEDULE`.
 
 ## Data Flow
